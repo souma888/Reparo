@@ -50,6 +50,24 @@ export default function App() {
     { href: "/#how-it-works", label: "How it works", active: false },
     { href: "/app", label: "My workspace", active: dashboard },
   ];
+  const activeGuide = (
+    <AnimatePresence>
+      {guide !== null ? (
+        <AnalysisGuide
+          key="guide"
+          embedded={studio}
+          initialDeviceId={guideDeviceId}
+          explicitAppliance={explicit}
+          initialAppliance={guide}
+          initialModel={guideModel}
+          initialPhoto={guidePhoto}
+          initialIssue={guideIssue}
+          onClose={() => setGuide(null)}
+          workshop={workshop}
+        />
+      ) : null}
+    </AnimatePresence>
+  );
   return (
     <>
       <a className="skip-link" href="#main">
@@ -134,15 +152,25 @@ export default function App() {
           {dashboard ? (
             <Workspace workshop={workshop} onStart={openGuide} />
           ) : studio ? (
-            <CameraWorkbench
-              onGuide={visualGuide}
-              onManual={() => openGuide()}
-            />
+            <>
+              <div hidden={guide !== null}>
+                <CameraWorkbench
+                  onGuide={visualGuide}
+                  onManual={(photo, issue) => {
+                    openGuide();
+                    setGuidePhoto(photo || "");
+                    setGuideIssue(issue || "");
+                  }}
+                />
+              </div>
+              {activeGuide}
+            </>
           ) : (
             <Landing onStart={openGuide} />
           )}
         </Suspense>
       </main>
+      {!studio ? activeGuide : null}
       <footer className="site-footer">
         <div className="footer-top">
           <a className="wordmark" href="/" aria-label="Reparo home">
@@ -165,21 +193,6 @@ export default function App() {
           <a href="#main">Back to top ↑</a>
         </div>
       </footer>
-      <AnimatePresence>
-        {guide !== null ? (
-          <AnalysisGuide
-            key="guide"
-            initialDeviceId={guideDeviceId}
-            explicitAppliance={explicit}
-            initialAppliance={guide}
-            initialModel={guideModel}
-            initialPhoto={guidePhoto}
-            initialIssue={guideIssue}
-            onClose={() => setGuide(null)}
-            workshop={workshop}
-          />
-        ) : null}
-      </AnimatePresence>
     </>
   );
 }

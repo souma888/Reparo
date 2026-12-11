@@ -61,6 +61,24 @@ function consent() {
   );
 }
 describe("camera-led workflow", () => {
+  it("carries the selected photo and description into manual repair without an AI call", async () => {
+    const onManual = vi.fn();
+    render(<CameraWorkbench onGuide={vi.fn()} onManual={onManual} />);
+    await upload();
+    fireEvent.change(
+      screen.getByRole("textbox", { name: /What is happening/ }),
+      { target: { value: "Door will not close" } },
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Continue with details" }),
+    );
+    expect(onManual).toHaveBeenCalledWith(
+      "data:image/jpeg;base64,AAAA",
+      "Door will not close",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("prepares a dropped photo locally without sending it before consent", async () => {
     render(<CameraWorkbench onGuide={vi.fn()} onManual={vi.fn()} />);
     fireEvent.drop(

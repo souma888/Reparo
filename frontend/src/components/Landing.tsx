@@ -10,21 +10,21 @@ export function Landing({ onStart }: { onStart: (id?: string) => void }) {
       <section className="home-hero section" id="camera">
         <Reveal className="home-hero-copy">
           <p className="eyebrow">
-            <span className="status-dot" /> A LITTLE KNOW-HOW GOES A LONG WAY
+            <span className="status-dot" /> YOUR HOME APPLIANCE REPAIR GUIDE
           </p>
           <h1>
-            A little care.
+            Show the problem.
             <br />
-            <em>A longer life.</em>
+            <em>Find your next step.</em>
           </h1>
           <p className="hero-description">
-            The things you live with deserve a second look. Show us your
-            appliance. We’ll help you understand what’s visible and find a
-            thoughtful next step.
+            A washer that won’t start. A fridge door that won’t close. Show us
+            your appliance, tell us what is happening, and work through a
+            supported repair, one step at a time.
           </p>
           <div className="hero-actions">
             <a className="button dark" href="/scan">
-              <Icon name="camera" size={20} /> Scan an appliance{" "}
+              <Icon name="camera" size={20} /> Start a repair{" "}
               <Icon name="arrow" size={18} />
             </a>
             <button className="text-button" onClick={() => onStart()}>

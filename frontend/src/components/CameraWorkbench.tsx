@@ -16,7 +16,7 @@ export function CameraWorkbench({
     photo: string,
     issue: string,
   ) => void;
-  onManual: () => void;
+  onManual: (photo?: string, issue?: string) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null),
     stream = useRef<MediaStream | null>(null),
@@ -192,14 +192,13 @@ export function CameraWorkbench({
         <div>
           <p className="eyebrow">YOUR REPAIR STUDIO</p>
           <h1 id="camera-title">
-            A closer look.
+            Show us the problem.
             <br />
-            <em>A clearer next step.</em>
+            <em>Let’s work through it.</em>
           </h1>
           <p>
-            Point your camera at an appliance or add a photo. Identify the
-            device, understand what’s visible, and work through a guided
-            troubleshooting session.
+            Add an appliance photo, describe what is wrong, and work through a
+            repair guide. Your photo and details follow you into the next step.
           </p>
         </div>
         <a href="/app?view=history" className="underlined-link">
@@ -312,7 +311,7 @@ export function CameraWorkbench({
             ) : null}
           </div>
           <label className="field-label" htmlFor="visual-issue">
-            What seems wrong? <span>(optional for identification)</span>
+            What is happening? <span>(describe what you already noticed)</span>
           </label>
           <textarea
             id="visual-issue"
@@ -541,10 +540,10 @@ export function CameraWorkbench({
               className="text-button"
               onClick={() => {
                 stopCamera();
-                onManual();
+                onManual(photo, issue);
               }}
             >
-              Choose a device without camera <Icon name="arrow" size={16} />
+              Continue with details <Icon name="arrow" size={16} />
             </button>
           </div>
         </motion.aside>

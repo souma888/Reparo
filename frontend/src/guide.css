@@ -555,3 +555,89 @@ body:has(dialog[open]) {
     border: 0;
   }
 }
+
+/* The repair guide is part of the page, alongside the evidence it uses. */
+.repair-session {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.65fr) minmax(0, 1.6fr);
+  gap: 36px;
+  max-width: 1152px;
+  margin: 42px auto 70px;
+}
+.repair-context {
+  align-self: start;
+  position: sticky;
+  top: 110px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+.repair-context h1 {
+  font-size: 36px;
+  line-height: 1.12;
+  margin: 20px 0;
+}
+.repair-context img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--inverse);
+  margin-bottom: 20px;
+}
+.repair-context dt {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+.repair-context dd {
+  margin: 6px 0 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.repair-context .field-note {
+  margin-top: 24px;
+}
+.inline-guide {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+.inline-guide .guide-chrome {
+  position: static;
+}
+.inline-guide .dialog-inner {
+  padding-bottom: 30px;
+}
+@media (max-width: 800px) {
+  .repair-session {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 26px 20px;
+  }
+  .repair-context {
+    position: static;
+    padding: 22px;
+  }
+  .repair-context h1 {
+    font-size: 28px;
+  }
+  .repair-context img {
+    max-height: 150px;
+  }
+  .repair-context dl {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .repair-context dt,
+  .repair-context dd {
+    margin: 0;
+  }
+  .repair-context .field-note {
+    margin-top: 16px;
+  }
+}
