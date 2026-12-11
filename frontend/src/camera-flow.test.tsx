@@ -61,6 +61,27 @@ function consent() {
   );
 }
 describe("camera-led workflow", () => {
+  it("prepares a dropped photo locally without sending it before consent", async () => {
+    render(<CameraWorkbench onGuide={vi.fn()} onManual={vi.fn()} />);
+    fireEvent.drop(
+      screen.getByRole("region", { name: "Appliance capture area" }),
+      {
+        dataTransfer: {
+          files: [new File(["image"], "washer.png", { type: "image/png" })],
+        },
+      },
+    );
+    await screen.findByAltText("Selected appliance frame");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Identify device",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+
   it("samples live frames sequentially and stops at the five-scan allowance", async () => {
     const stop = vi.fn();
     const getUserMedia = vi

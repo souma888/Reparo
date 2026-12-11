@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "motion/react";
 import { StepEvidence } from "./StepEvidence";
 import { StepSafety } from "./StepSafety";
 import { StepAppliance } from "./StepAppliance";
@@ -43,6 +44,7 @@ export function AnalysisGuide({
   onClose: () => void;
   workshop: Workshop;
 }) {
+  const reduced = useReducedMotion();
   const [lang, setLang] = useState(language);
   useEffect(() => {
     const change = () => setLang(language());
@@ -76,8 +78,12 @@ export function AnalysisGuide({
     abort = useRef<AbortController | null>(null);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     dialog.current?.showModal();
+    heading.current?.focus();
     return () => {
+      document.body.style.overflow = overflow;
       abort.current?.abort();
       previous?.focus();
     };
@@ -201,245 +207,270 @@ export function AnalysisGuide({
     }
   }
   return (
-    <dialog
+    <motion.dialog
+      initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.99 }}
+      transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
       ref={dialog}
       className="troubleshooter"
       aria-labelledby="dialog-title"
-      onCancel={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === dialog.current && !busy) onClose();
       }}
     >
       <div className="dialog-inner">
-        <div className="dialog-top">
-          <span className="eyebrow">REPARO / AI CARE GUIDE</span>
-          <button
-            type="button"
-            className="icon-button"
-            onClick={onClose}
-            aria-label="Close troubleshooting"
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-        <div className="progress" aria-label={`Step ${step + 1} of 4`}>
-          {["Appliance", "Safety", "Evidence", "Results"].map((label, i) => (
-            <span className={i <= step ? "active" : ""} key={label}>
-              {label}
-            </span>
-          ))}
+        <div className="guide-chrome">
+          <div className="dialog-top">
+            <span className="eyebrow">REPARO / AI CARE GUIDE</span>
+            <button
+              type="button"
+              className="icon-button"
+              onClick={onClose}
+              aria-label="Close troubleshooting"
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          <div className="progress" aria-label={`Step ${step + 1} of 4`}>
+            {["Appliance", "Safety", "Evidence", "Results"].map((label, i) => (
+              <span
+                className={i <= step ? "active" : ""}
+                aria-current={i === step ? "step" : undefined}
+                key={label}
+              >
+                <span className="progress-index" aria-hidden="true">
+                  {i < step ? <Icon name="check" size={14} /> : i + 1}
+                </span>
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
         <form onSubmit={submit}>
-          <h2 lang={lang} id="dialog-title" ref={heading} tabIndex={-1}>
-            {
-              (lang === "hi"
-                ? [
-                    "किस उपकरण में समस्या है?",
-                    "पहले सुरक्षा की जाँच।",
-                    "आपने क्या देखा?",
-                    result?.stop
-                      ? "रुकें और सहायता लें।"
-                      : "आपके लिए मार्गदर्शन।",
-                  ]
-                : [
-                    "What needs a little care?",
-                    "First, a moment for safety.",
-                    "Build a clearer picture.",
-                    result?.stop
-                      ? "Let’s put safety first."
-                      : result?.mode === "rules"
-                        ? "A safe place to start."
-                        : "Here’s what the evidence suggests.",
-                  ])[step]
-            }
-          </h2>
-          {step === 0 ? (
-            <StepAppliance input={input} setInput={setInput} />
-          ) : null}
-          {step === 1 ? (
-            <StepSafety
-              input={input}
-              setInput={setInput}
-              initialPhoto={initialPhoto}
-              lang={lang}
-              safetyAnswered={safetyAnswered}
-              setSafetyAnswered={setSafetyAnswered}
-            />
-          ) : null}
-          {step === 2 ? (
-            <StepEvidence
-              input={input}
-              setInput={setInput}
-              photoBusy={photoBusy}
-              loadPhoto={loadPhoto}
-              photoError={photoError}
-              lang={lang}
-              useManuals={useManuals}
-              setUseManuals={setUseManuals}
-              consent={consent}
-              setConsent={setConsent}
-            />
-          ) : null}
-          {step === 3 && result ? (
-            <>
-              <GuideResult result={result} />
-              <RepairGuide
-                key={`${input.appliance}-${result.mode}`}
-                appliance={input.appliance}
-                stopped={result.stop}
+          <motion.div
+            key={step}
+            initial={reduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.18 }}
+            className="guide-step-content"
+          >
+            <h2 lang={lang} id="dialog-title" ref={heading} tabIndex={-1}>
+              {
+                (lang === "hi"
+                  ? [
+                      "किस उपकरण में समस्या है?",
+                      "पहले सुरक्षा की जाँच।",
+                      "आपने क्या देखा?",
+                      result?.stop
+                        ? "रुकें और सहायता लें।"
+                        : "आपके लिए मार्गदर्शन।",
+                    ]
+                  : [
+                      "What needs a little care?",
+                      "First, a moment for safety.",
+                      "Build a clearer picture.",
+                      result?.stop
+                        ? "Let’s put safety first."
+                        : result?.mode === "rules"
+                          ? "A safe place to start."
+                          : "Here’s what the evidence suggests.",
+                    ])[step]
+              }
+            </h2>
+            {step === 0 ? (
+              <StepAppliance input={input} setInput={setInput} />
+            ) : null}
+            {step === 1 ? (
+              <StepSafety
+                input={input}
+                setInput={setInput}
+                initialPhoto={initialPhoto}
+                lang={lang}
+                safetyAnswered={safetyAnswered}
+                setSafetyAnswered={setSafetyAnswered}
               />
-              {!result.stop && result.questions.length ? (
-                <fieldset className="followups">
-                  <legend>Clarify with existing observations</legend>
-                  <p className="field-note">
-                    Optional. Do not run or open the appliance to answer.
-                  </p>
-                  {result.questions.map((q, i) => (
-                    <label className="field-label" key={`question-${i}`}>
-                      {q}
-                      <input
-                        maxLength={400}
-                        value={input.answers[`q${i}: ${q}`] || ""}
-                        onChange={(e) =>
-                          setInput({
-                            ...input,
-                            answers: {
-                              ...input.answers,
-                              [`q${i}: ${q}`]: e.target.value,
-                            },
-                          })
-                        }
-                      />
-                    </label>
-                  ))}
-                  <button
-                    className="button"
-                    type="button"
-                    disabled={
-                      busy || !Object.values(input.answers).some(Boolean)
-                    }
-                    onClick={() => void analyze()}
-                  >
-                    Update analysis
-                  </button>
-                </fieldset>
-              ) : null}
-              <Handoff
-                text={summary(input, result)}
-                brief={technicianBrief(input, result)}
+            ) : null}
+            {step === 2 ? (
+              <StepEvidence
+                input={input}
+                setInput={setInput}
+                photoBusy={photoBusy}
+                loadPhoto={loadPhoto}
+                photoError={photoError}
+                lang={lang}
+                useManuals={useManuals}
+                setUseManuals={setUseManuals}
+                consent={consent}
+                setConsent={setConsent}
               />
-              <label className="consent">
-                <input
-                  type="checkbox"
-                  checked={saveConsent}
-                  onChange={(e) => setSaveConsent(e.target.checked)}
+            ) : null}
+            {step === 3 && result ? (
+              <>
+                <GuideResult result={result} />
+                <RepairGuide
+                  key={`${input.appliance}-${result.mode}`}
+                  appliance={input.appliance}
+                  stopped={result.stop}
                 />
-                Save this text case on this browser. Anyone using this browser
-                may see it. Photos are excluded.
-              </label>
-              <button
-                className="text-button"
-                type="button"
-                disabled={!saveConsent || saved}
-                onClick={() => setSaved(workshop.saveCase(input, result))}
-              >
-                {saved ? "Saved to history" : "Save case"}
-              </button>
-              {workshop.error ? <p role="alert">{workshop.error}</p> : null}
-              <p className="field-note">
-                Rule version: {result.version} ·{" "}
-                {result.model || "Rules only; no AI result"}
+                {!result.stop && result.questions.length ? (
+                  <fieldset className="followups">
+                    <legend>Clarify with existing observations</legend>
+                    <p className="field-note">
+                      Optional. Do not run or open the appliance to answer.
+                    </p>
+                    {result.questions.map((q, i) => (
+                      <label className="field-label" key={`question-${i}`}>
+                        {q}
+                        <input
+                          maxLength={400}
+                          value={input.answers[`q${i}: ${q}`] || ""}
+                          onChange={(e) =>
+                            setInput({
+                              ...input,
+                              answers: {
+                                ...input.answers,
+                                [`q${i}: ${q}`]: e.target.value,
+                              },
+                            })
+                          }
+                        />
+                      </label>
+                    ))}
+                    <button
+                      className="button"
+                      type="button"
+                      disabled={
+                        busy || !Object.values(input.answers).some(Boolean)
+                      }
+                      onClick={() => void analyze()}
+                    >
+                      Update analysis
+                    </button>
+                  </fieldset>
+                ) : null}
+                <Handoff
+                  text={summary(input, result)}
+                  brief={technicianBrief(input, result)}
+                />
+                <label className="consent">
+                  <input
+                    type="checkbox"
+                    checked={saveConsent}
+                    onChange={(e) => setSaveConsent(e.target.checked)}
+                  />
+                  Save this text case on this browser. Anyone using this browser
+                  may see it. Photos are excluded.
+                </label>
+                <button
+                  className="text-button"
+                  type="button"
+                  disabled={!saveConsent || saved}
+                  onClick={() => setSaved(workshop.saveCase(input, result))}
+                >
+                  {saved ? "Saved to history" : "Save case"}
+                </button>
+                {workshop.error ? <p role="alert">{workshop.error}</p> : null}
+                <p className="field-note">
+                  Rule version: {result.version} ·{" "}
+                  {result.model || "Rules only; no AI result"}
+                </p>
+              </>
+            ) : null}
+            {busy ? (
+              <div className="loading" role="status">
+                <p>
+                  Safety checked. Reviewing your evidence and validating the
+                  response…
+                </p>
+                {draft.length ? (
+                  <div>
+                    <p>
+                      Provisional possibilities · awaiting final safety
+                      validation
+                    </p>
+                    {draft.map((h, i) => (
+                      <article key={`draft-${i}`}>
+                        <h4>{h.title}</h4>
+                        <p>{h.reason}</p>
+                      </article>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            {error ? (
+              <p className="error-message" role="alert">
+                {error}
               </p>
-            </>
-          ) : null}
-          {busy ? (
-            <div className="loading" role="status">
-              <p>
-                Safety checked. Reviewing your evidence and validating the
-                response…
-              </p>
-              {draft.length ? (
-                <div>
-                  <p>
-                    Provisional possibilities · awaiting final safety validation
-                  </p>
-                  {draft.map((h, i) => (
-                    <article key={`draft-${i}`}>
-                      <h4>{h.title}</h4>
-                      <p>{h.reason}</p>
-                    </article>
-                  ))}
-                </div>
+            ) : null}
+            <div className="dialog-actions">
+              {step > 0 && step < 3 ? (
+                <button
+                  className="text-button"
+                  type="button"
+                  disabled={busy}
+                  onClick={() => move(step - 1)}
+                >
+                  Back
+                </button>
+              ) : null}
+              {step < 3 ? (
+                <button
+                  className="button dark"
+                  disabled={
+                    busy ||
+                    photoBusy ||
+                    (step === 1 && !safetyAnswered) ||
+                    (step === 2 && input.mode === "ai" && !consent)
+                  }
+                >
+                  {step === 2
+                    ? busy
+                      ? "Analyzing…"
+                      : input.mode === "rules"
+                        ? "View basic guidance"
+                        : "Analyze with AI"
+                    : "Continue"}
+                  <Icon name="arrow" size={18} />
+                </button>
+              ) : (
+                <button
+                  className="button dark"
+                  type="button"
+                  onClick={() =>
+                    downloadText(
+                      "reparo-technician-summary.txt",
+                      summary(input, result || undefined),
+                    )
+                  }
+                >
+                  Download summary
+                </button>
+              )}
+              {error ? (
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() =>
+                    downloadText("reparo-observations.txt", summary(input))
+                  }
+                >
+                  Download observations
+                </button>
               ) : null}
             </div>
-          ) : null}
-          {error ? (
-            <p className="error-message" role="alert">
-              {error}
-            </p>
-          ) : null}
-          <div className="dialog-actions">
-            {step > 0 && step < 3 ? (
-              <button
-                className="text-button"
-                type="button"
-                disabled={busy}
-                onClick={() => move(step - 1)}
-              >
-                Back
-              </button>
-            ) : null}
-            {step < 3 ? (
-              <button
-                className="button dark"
-                disabled={
-                  busy ||
-                  photoBusy ||
-                  (step === 1 && !safetyAnswered) ||
-                  (step === 2 && input.mode === "ai" && !consent)
-                }
-              >
-                {step === 2
-                  ? busy
-                    ? "Analyzing…"
-                    : input.mode === "rules"
-                      ? "View basic guidance"
-                      : "Analyze with AI"
-                  : "Continue"}
-                <Icon name="arrow" size={18} />
-              </button>
-            ) : (
-              <button
-                className="button dark"
-                type="button"
-                onClick={() =>
-                  downloadText(
-                    "reparo-technician-summary.txt",
-                    summary(input, result || undefined),
-                  )
-                }
-              >
-                Download summary
-              </button>
-            )}
-            {error ? (
-              <button
-                type="button"
-                className="text-button"
-                onClick={() =>
-                  downloadText("reparo-observations.txt", summary(input))
-                }
-              >
-                Download observations
-              </button>
-            ) : null}
-          </div>
+          </motion.div>
         </form>
         <p className="preview-note">
           AI can be wrong. External observations only. A qualified technician
           should assess persistent faults.
         </p>
       </div>
-    </dialog>
+    </motion.dialog>
   );
 }

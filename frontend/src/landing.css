@@ -1,0 +1,670 @@
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.home-hero-copy > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+}
+.home-hero h1 {
+  font-size: clamp(66px, 7.5vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin: 26px 0;
+}
+.hero-description {
+  max-width: 480px;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 30px;
+}
+.hero-actions .button {
+  min-height: 54px;
+}
+.hero-reassurance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 25px;
+}
+.hero-reassurance svg {
+  color: var(--bronze-text);
+}
+.hero-visual {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.visual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.hero-object {
+  position: relative;
+  aspect-ratio: 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-soft);
+}
+.object-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.35;
+}
+.hero-object .appliance-drawing {
+  width: 90%;
+  height: 92%;
+  position: relative;
+  z-index: 1;
+}
+.object-corner {
+  position: absolute;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-color: var(--bronze);
+  border-style: solid;
+  z-index: 2;
+}
+.corner-tl {
+  top: 27px;
+  left: 27px;
+  border-width: 1px 0 0 1px;
+}
+.corner-br {
+  bottom: 27px;
+  right: 27px;
+  border-width: 0 1px 1px 0;
+}
+.object-label {
+  position: absolute;
+  z-index: 3;
+  bottom: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.75rem;
+  background: var(--surface);
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.visual-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 22px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.visual-index {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  padding-block: 22px;
+  gap: 24px;
+}
+.trust-strip > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.trust-strip > span + span {
+  border-left: 1px solid var(--line);
+}
+.trust-strip svg {
+  width: 20px;
+  color: var(--bronze-text);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.section-heading h2 {
+  font-size: clamp(39px, 4.2vw, 56px);
+  line-height: 1.08;
+  margin-top: 14px;
+}
+.section-heading > p {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.home-appliances {
+  padding-top: 88px;
+  padding-bottom: 70px;
+}
+.appliance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.appliance-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  min-width: 0;
+  color: var(--ink);
+}
+.appliance-card:hover {
+  border-color: var(--bronze);
+  box-shadow: var(--shadow);
+}
+.appliance-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.card-number {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.card-arrow {
+  opacity: 0.65;
+}
+.appliance-card > svg {
+  color: var(--bronze-text);
+}
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.card-copy strong {
+  font-weight: 550;
+  font-size: 1rem;
+}
+.card-copy > span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.coverage-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 23px;
+}
+.coverage-note svg {
+  margin-top: 2px;
+}
+.how-section {
+  padding-block: 66px 78px;
+  border-top: 1px solid var(--line);
+}
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.journey-card {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.journey-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 30px;
+  color: var(--bronze-text);
+}
+.journey-top > span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.journey-card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 13px;
+}
+.journey-card p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.care-hub {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 9%;
+  padding-block: 64px 96px;
+}
+.care-hub-heading h2 {
+  font-size: clamp(39px, 4.2vw, 56px);
+  line-height: 1.1;
+  margin-block: 16px 22px;
+}
+.care-hub-heading > p:not(.eyebrow) {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 420px;
+}
+.care-hub-heading .button {
+  margin-top: 28px;
+}
+.hub-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hub-links > a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.hub-links > a:first-child {
+  border-top: 1px solid var(--line);
+}
+.hub-links > a:hover .hub-icon {
+  background: var(--surface-soft);
+  border-color: var(--bronze);
+}
+.hub-links > a > div {
+  flex: 1;
+  min-width: 0;
+}
+.hub-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--bronze-text);
+}
+.hub-links h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.hub-links p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.hub-links > a > svg {
+  color: var(--bronze-text);
+}
+.safety-section {
+  background: #222720;
+  color: #f5f1e9;
+  text-align: center;
+  padding-block: 64px;
+  border-radius: 16px;
+  max-width: 1152px;
+  margin-bottom: 90px;
+}
+.safety-section > div {
+  max-width: 640px;
+  margin: auto;
+}
+.safety-seal {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border: 1px solid #707764;
+  border-radius: 50%;
+  color: #dbba89;
+}
+.safety-section .eyebrow {
+  color: #d4b88f;
+}
+.safety-section h2 {
+  font-size: clamp(42px, 4.5vw, 62px);
+  line-height: 1.08;
+  margin: 18px 0 24px;
+}
+.safety-section h2 em {
+  color: #d4b88f;
+}
+.safety-section p:not(.eyebrow) {
+  color: #d1d4c9;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+.safety-section .text-button {
+  color: #f5f1e9;
+  margin-top: 22px;
+}
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 9%;
+  padding-block: 0 72px;
+}
+.faq h2 {
+  font-size: clamp(40px, 4vw, 54px);
+  line-height: 1.1;
+  margin-block: 14px;
+}
+.faq > div > p:not(.eyebrow) {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.faq-list summary {
+  padding: 22px 0;
+  font-size: 0.9375rem;
+}
+.faq-list details:first-child {
+  border-top: 1px solid var(--line);
+}
+.faq-list p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.85;
+  padding-right: 22px;
+}
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border-top: 1px solid var(--line);
+  padding-block: 52px 12px;
+}
+.closing h2 {
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1.1;
+  margin-top: 14px;
+}
+.closing .button {
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .home-hero {
+    gap: 4%;
+    padding-top: 42px;
+  }
+  .home-hero h1 {
+    font-size: 72px;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero-actions .text-button {
+    font-size: 0.8125rem;
+  }
+  .visual-caption,
+  .visual-footer {
+    padding-inline: 15px;
+  }
+  .visual-index {
+    display: none;
+  }
+  .safety-section {
+    margin-inline: 20px;
+  }
+  .care-hub {
+    gap: 5%;
+  }
+}
+@media (max-width: 720px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding-top: 30px;
+    padding-bottom: 36px;
+    gap: 34px;
+  }
+  .home-hero-copy {
+    max-width: 540px;
+  }
+  .home-hero h1 {
+    font-size: 76px;
+  }
+  .hero-description {
+    max-width: 500px;
+  }
+  .hero-visual {
+    max-width: 520px;
+    width: 100%;
+    margin: auto;
+  }
+  .hero-object {
+    aspect-ratio: 1.25;
+  }
+  .hero-actions {
+    gap: 14px 24px;
+  }
+  .trust-strip {
+    gap: 12px;
+    padding-block: 18px;
+  }
+  .trust-strip > span {
+    flex-direction: column;
+    text-align: center;
+    font-size: 0.75rem;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .section-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .section-heading > p,
+  .section-heading > .text-button {
+    margin-top: 20px;
+    max-width: 460px;
+  }
+  .home-appliances {
+    padding-top: 56px;
+    padding-bottom: 46px;
+  }
+  .appliance-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .appliance-card {
+    padding: 18px;
+    gap: 22px;
+  }
+  .card-copy strong {
+    font-size: 0.875rem;
+  }
+  .card-copy > span {
+    font-size: 0.75rem;
+  }
+  .journey-grid {
+    gap: 20px;
+  }
+  .journey-card h3 {
+    font-size: 1rem;
+  }
+  .journey-card p {
+    font-size: 0.875rem;
+  }
+  .how-section {
+    padding-block: 46px;
+  }
+  .care-hub {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 38px 56px;
+  }
+  .care-hub-heading > p:not(.eyebrow) {
+    max-width: 540px;
+  }
+  .hub-links > a {
+    padding-block: 20px;
+  }
+  .safety-section {
+    padding: 46px 24px;
+    margin-bottom: 56px;
+  }
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 48px;
+  }
+  .closing {
+    display: block;
+    padding-top: 38px;
+  }
+  .closing > .button {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 480px) {
+  .home-hero h1 {
+    font-size: 66px;
+  }
+  .home-hero-copy > .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-reassurance {
+    font-size: 0.75rem;
+    align-items: flex-start;
+  }
+  .hero-reassurance svg {
+    margin-top: 2px;
+  }
+  .hero-actions {
+    align-items: stretch;
+    gap: 8px;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  .hero-actions .text-button {
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+  .visual-footer {
+    font-size: 0.75rem;
+  }
+  .hero-object {
+    aspect-ratio: 1.15;
+  }
+  .object-label {
+    font-size: 0.75rem;
+    left: 16px;
+    bottom: 16px;
+  }
+  .appliance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .appliance-card {
+    padding: 17px;
+    gap: 18px;
+  }
+  .appliance-card > svg {
+    width: 36px;
+    height: 36px;
+  }
+  .card-copy > span {
+    display: none;
+  }
+  .card-copy strong {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .journey-card {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    column-gap: 18px;
+    row-gap: 10px;
+    padding-block: 22px;
+  }
+  .journey-top {
+    grid-row: 1/3;
+    display: block;
+    margin: 0;
+  }
+  .journey-top > span {
+    display: block;
+    margin-top: 12px;
+  }
+  .journey-card h3 {
+    margin: 0;
+  }
+  .journey-card p {
+    grid-column: 2;
+    font-size: 0.9375rem;
+  }
+  .coverage-note {
+    font-size: 0.75rem;
+  }
+  .safety-section h2 {
+    font-size: 40px;
+  }
+  .section-heading h2,
+  .care-hub-heading h2 {
+    font-size: 40px;
+  }
+  .hub-links > a {
+    gap: 14px;
+  }
+  .hub-links h3 {
+    font-size: 1rem;
+  }
+  .hub-links p {
+    font-size: 0.8125rem;
+  }
+  .hub-icon {
+    width: 42px;
+    height: 46px;
+  }
+}

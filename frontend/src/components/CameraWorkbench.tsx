@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+import { ApplianceDrawing } from "./ApplianceDrawing";
 import { useEffect, useRef, useState } from "react";
 import { visionResultSchema, type VisionResult } from "../../../shared/vision";
 import { appliances } from "../diagnostics";
@@ -188,11 +190,11 @@ export function CameraWorkbench({
     >
       <div className="camera-heading">
         <div>
-          <p className="eyebrow">REPARO / VISUAL REPAIR ASSISTANT</p>
+          <p className="eyebrow">YOUR REPAIR STUDIO</p>
           <h1 id="camera-title">
-            Show us the problem.
+            A closer look.
             <br />
-            <em>Find your next step.</em>
+            <em>A clearer next step.</em>
           </h1>
           <p>
             Point your camera at an appliance or add a photo. Identify the
@@ -200,13 +202,33 @@ export function CameraWorkbench({
             troubleshooting session.
           </p>
         </div>
-        <a href="#workspace" className="underlined-link">
+        <a href="/app?view=history" className="underlined-link">
           Your saved cases <Icon name="arrow" size={18} />
         </a>
       </div>
+      <ol className="studio-progress" aria-label="Visual guide stages">
+        <li className="active">
+          <span>01</span>Add a view
+        </li>
+        <li className={result ? "active" : ""}>
+          <span>02</span>Confirm the device
+        </li>
+        <li className={confirmed ? "active" : ""}>
+          <span>03</span>Find your next step
+        </li>
+      </ol>
       <div className="camera-layout">
         <div className="camera-capture">
-          <div className="camera-screen">
+          <div
+            className="camera-screen"
+            role="region"
+            aria-label="Appliance capture area"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (!busy) void selectPhoto(e.dataTransfer.files[0]);
+            }}
+          >
             <div className="camera-status">
               <span className={live ? "status-dot live-dot" : "status-dot"} />
               {live
@@ -229,13 +251,11 @@ export function CameraWorkbench({
               <img src={photo} alt="Selected appliance frame" />
             ) : (
               <div className="camera-empty">
-                <Icon name="camera" size={64} />
-                <h2>Your appliance goes here.</h2>
-                <p>
-                  Show the whole device first.
-                  <br />
-                  Use an exterior label or display for a closer look.
-                </p>
+                <div className="camera-stage-illustration" aria-hidden="true">
+                  <ApplianceDrawing />
+                </div>
+                <h2>Let’s start with a good look.</h2>
+                <p>Show the whole appliance, or drop an exterior photo here.</p>
               </div>
             )}
             {live ? (
@@ -371,8 +391,16 @@ export function CameraWorkbench({
             </p>
           ) : null}
         </div>
-        <aside className="camera-findings" aria-live="polite">
-          <p className="eyebrow">01 / IDENTIFY → 02 / CONFIRM → 03 / GUIDE</p>
+        <motion.aside
+          className="camera-findings"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+          aria-live="polite"
+        >
+          <p className="eyebrow">
+            <Icon name="spark" size={15} /> YOUR NEXT STEP
+          </p>
           {result ? (
             <>
               <h2>{result.deviceName || "Device not identified"}</h2>
@@ -519,7 +547,7 @@ export function CameraWorkbench({
               Choose a device without camera <Icon name="arrow" size={16} />
             </button>
           </div>
-        </aside>
+        </motion.aside>
       </div>
     </section>
   );

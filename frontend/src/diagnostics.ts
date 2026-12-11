@@ -42,8 +42,16 @@ for (const [id, name] of [
   appliances.push({
     id,
     name,
-    icon: "kettle",
-    description: "Everyday care, with clear limits.",
+    icon: id as IconName,
+    description: (
+      {
+        dishwasher: "A fresh start for your kitchen.",
+        vacuum: "Keep a good thing going.",
+        "air-purifier": "A little room to breathe.",
+        "water-purifier": "Clarity for your daily routine.",
+        "mixer-grinder": "Back to the everyday rhythm.",
+      } as Record<string, string>
+    )[id],
   });
 export const symptoms: Record<string, string[]> = {
   washer: ["Will not start", "Unusual noise", "Not draining", "Something else"],

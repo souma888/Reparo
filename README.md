@@ -10,13 +10,14 @@ Node 22.12+ and npm. Run `npm ci`, `npm run dev:api`, and `npm run dev` in separ
 
 ## Deploy to Vercel
 
-Import the repository root. Framework: Vite. Install: `npm ci`. Build: `npm run build`. Output: `frontend/dist`. Node: 22.x or newer. `/app` is the workspace; `/` contains camera entry and project information. API handlers live in `api/`.
+Import the repository root. Framework: Vite. Install: `npm ci`. Build: `npm run build`. Output: `frontend/dist`. Node: 22.x or newer. `/` introduces the product; `/scan` is the camera/photo repair studio; `/app` is the care workspace. Workspace views support direct links such as `/app?view=history` and `/app?view=tools`. API handlers live in `api/`.
 
 Optional environment variables: `GOOGLE_GENERATIVE_AI_API_KEY`, `GOOGLE_AI_MODEL`, `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `VITE_NEON_AUTH_URL`. The Google project must remain unbilled. Unsupported model configuration fails closed to basic guidance; there is no paid fallback. See [free-tier boundaries](docs/FREE_TIER_PLAN.md).
 
 ## Available now
 
-- Upload / mobile capture / live camera snapshots, explicit AI consent, appliance confirmation, safe handoff to a guide.
+- Upload / mobile capture / live camera snapshots, drag-and-drop photos, explicit AI consent, appliance confirmation, safe handoff to a guide.
+- Responsive repair studio and care workspace with keyboard navigation, light/dark themes, and reduced-motion-aware Motion transitions.
 - Nine categories: washer, fridge, fan, small appliance, dishwasher, vacuum, air purifier, water purifier, mixer-grinder. Microwave, gas, HVAC and specialist internal repair are excluded.
 - Shared hazard gate, 100+ labeled phrase regression corpus, generated-text instruction filtering, streamed provisional hypotheses and final validated results.
 - Offline basic guidance and installable PWA; static app assets cached, API and account responses never cached.
