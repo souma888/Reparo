@@ -44,7 +44,7 @@
   margin-top: 25px;
 }
 .hero-reassurance svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .hero-visual {
   border: 1px solid var(--line);
@@ -92,7 +92,7 @@
   display: block;
   width: 24px;
   height: 24px;
-  border-color: var(--bronze);
+  border-color: var(--accent);
   border-style: solid;
   z-index: 2;
 }
@@ -153,7 +153,7 @@
 }
 .trust-strip svg {
   width: 20px;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .section-heading {
   display: flex;
@@ -197,7 +197,7 @@
   color: var(--ink);
 }
 .appliance-card:hover {
-  border-color: var(--bronze);
+  border-color: var(--accent);
   box-shadow: var(--shadow);
 }
 .appliance-card-top {
@@ -215,7 +215,7 @@
   opacity: 0.65;
 }
 .appliance-card > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .card-copy {
   display: flex;
@@ -261,7 +261,7 @@
   justify-content: space-between;
   align-items: center;
   margin: 0 0 30px;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .journey-top > span {
   font-size: 0.75rem;
@@ -314,7 +314,7 @@
 }
 .hub-links > a:hover .hub-icon {
   background: var(--surface-soft);
-  border-color: var(--bronze);
+  border-color: var(--accent);
 }
 .hub-links > a > div {
   flex: 1;
@@ -327,7 +327,7 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .hub-links h3 {
   font-size: 1rem;
@@ -339,11 +339,11 @@
   line-height: 1.65;
 }
 .hub-links > a > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .safety-section {
-  background: #222720;
-  color: #f5f1e9;
+  background: var(--inverse);
+  color: var(--on-inverse);
   text-align: center;
   padding-block: 64px;
   border-radius: 16px;
@@ -360,12 +360,12 @@
   display: grid;
   place-items: center;
   margin: 0 auto 22px;
-  border: 1px solid #707764;
+  border: 1px solid var(--inverse-line);
   border-radius: 50%;
-  color: #dbba89;
+  color: var(--inverse-accent);
 }
 .safety-section .eyebrow {
-  color: #d4b88f;
+  color: var(--inverse-accent);
 }
 .safety-section h2 {
   font-size: clamp(42px, 4.5vw, 62px);
@@ -373,15 +373,15 @@
   margin: 18px 0 24px;
 }
 .safety-section h2 em {
-  color: #d4b88f;
+  color: var(--inverse-accent);
 }
 .safety-section p:not(.eyebrow) {
-  color: #d1d4c9;
+  color: var(--inverse-muted);
   font-size: 0.9375rem;
   line-height: 1.9;
 }
 .safety-section .text-button {
-  color: #f5f1e9;
+  color: var(--on-inverse);
   margin-top: 22px;
 }
 .faq {

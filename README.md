@@ -1,6 +1,6 @@
 # Reparo
 
-Camera-led appliance identification, safe symptom triage, and interactive owner-level care guides. Premium minimal interface in black, ivory and bronze.
+Camera-led appliance identification, safe symptom triage, and interactive owner-level care guides. Calm, modern interface in deep navy, cool white, teal and mint.
 
 ## Run locally
 

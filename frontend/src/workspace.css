@@ -99,7 +99,7 @@
   background: var(--surface);
 }
 .sidebar-studio > svg:first-child {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 .sidebar-studio strong {
@@ -115,10 +115,10 @@
   position: absolute;
   top: 22px;
   right: 18px;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .sidebar-studio:hover {
-  border-color: var(--bronze);
+  border-color: var(--accent);
 }
 .sidebar-privacy {
   display: flex;
@@ -171,7 +171,7 @@
   min-height: 145px;
 }
 .workspace-stats button:hover {
-  border-color: var(--bronze);
+  border-color: var(--accent);
 }
 .workspace-stats strong {
   font-family: "Libre Caslon Display", Georgia, serif;
@@ -194,7 +194,7 @@
 .workspace-stats button > span > svg {
   width: 16px;
   flex-shrink: 0;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .workspace-shortcuts {
   display: grid;
@@ -221,7 +221,7 @@
 }
 .workspace-shortcuts > a > svg:first-child,
 .workspace-shortcuts > button > svg:first-child {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   width: 21px;
 }
 .workspace-shortcuts span {
@@ -303,7 +303,7 @@
 }
 .care-reminders li span {
   font-size: 0.75rem;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .care-reminders li .text-button {
   font-size: 0.75rem;
@@ -316,7 +316,7 @@
   border-block: 1px solid var(--line);
 }
 .reminder-empty > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .reminder-empty > div {
   flex: 1;
@@ -348,7 +348,7 @@
   background: var(--surface-soft);
 }
 .workspace-welcome > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   width: 24px;
 }
 .workspace-welcome > div {
@@ -386,7 +386,7 @@
   min-height: 240px;
 }
 .empty-state > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   margin-bottom: 22px;
 }
 .empty-state h3 {
@@ -455,7 +455,7 @@
   min-width: 0;
 }
 .device-list > article > svg {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   width: 30px;
   margin: 0 8px 0 0;
 }
@@ -544,7 +544,7 @@
 }
 .case-header > span {
   font-size: 0.75rem;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .case-body {
   padding: 0 24px 24px;
@@ -594,7 +594,7 @@
   border-radius: 10px;
 }
 .manual-links a:hover {
-  border-color: var(--bronze);
+  border-color: var(--accent);
 }
 .manual-links .eyebrow {
   font-size: 0.75rem;
@@ -781,7 +781,7 @@
   }
   .active-tab-surface {
     background: var(--surface-soft);
-    border-color: var(--bronze);
+    border-color: var(--accent);
   }
   .workspace-tabs button > svg {
     width: 17px;

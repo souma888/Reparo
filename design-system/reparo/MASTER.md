@@ -4,7 +4,7 @@ Premium minimalism with an editorial voice. Keep appliance care practical and ca
 
 ## Visual system
 
-Black #181818, ivory #F5F1E9 and bronze #A77B46. Bronze text uses a darker accessible shade on light backgrounds and a lighter shade on dark backgrounds. All application surfaces use semantic CSS tokens. DM Sans Variable provides controls/body copy; Libre Caslon Display provides editorial headings. Fonts remain self-hosted.
+Deep navy #142C3A, cool mist #F1F7F8, teal #087461 and mint #78E4C7. Light mode pairs white cards with a mist canvas and teal actions. Dark mode uses a #0C1821 canvas, blue-slate cards and mint actions. Camera and safety panels use a consistent navy inverse surface. Warning colours remain coral/red and never rely on colour alone. All application surfaces use semantic CSS tokens. DM Sans Variable provides controls/body copy; Libre Caslon Display provides editorial headings. Fonts remain self-hosted.
 
 Use a consistent 4/8 px spacing rhythm, a 1280 px content measure, fine borders, 8–16 px radii and restrained shadows. Primary body copy and form inputs use 16 px; supporting copy uses 13–15 px, and metadata is at least 12 px. Interactive targets are at least 44 px. Avoid ornamental blur and fake product statistics.
 

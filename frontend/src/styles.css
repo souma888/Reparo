@@ -1,25 +1,25 @@
 :root {
   font-family: "DM Sans Variable", sans-serif;
   color: var(--ink);
-  background: var(--ivory);
+  background: var(--page);
   font-synthesis: none;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  --ivory: #f5f1e9;
-  --ink: #181818;
-  --bronze: #a77b46;
-  --bronze-text: #805722;
-  --surface: #fffcf7;
-  --surface-soft: #ece7dd;
-  --muted: #68665f;
-  --line: #d8d2c7;
-  --control-border: #979083;
-  --primary: #181818;
-  --on-primary: #f5f1e9;
-  --focus: #805722;
-  --danger: #8e2921;
-  --danger-bg: #fbece8;
-  --success: #37603e;
+  --page: #f1f7f8;
+  --ink: #142c3a;
+  --accent: #16a085;
+  --accent-text: #087461;
+  --surface: #ffffff;
+  --surface-soft: #e3eff0;
+  --muted: #526874;
+  --line: #cfdee3;
+  --control-border: #738b97;
+  --primary: #087461;
+  --on-primary: #ffffff;
+  --focus: #087461;
+  --danger: #b03c39;
+  --danger-bg: #fff0ed;
+  --success: #087461;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -27,26 +27,31 @@
   --space-5: 3rem;
   --space-6: 4.5rem;
   --radius: 12px;
-  --shadow: 0 16px 48px #1818180d;
+  --shadow: 0 16px 48px #142c3a0d;
+  --inverse: #102c3b;
+  --on-inverse: #edf6f8;
+  --inverse-muted: #b3cbd5;
+  --inverse-accent: #78e4c7;
+  --inverse-line: #395b6b;
   --text-small: 0.8125rem;
   --text-body: 1rem;
   --text-title: clamp(2.75rem, 6vw, 5rem);
 }
 :root[data-theme="dark"] {
-  --ivory: #181818;
-  --ink: #f5f1e9;
-  --surface: #22221f;
-  --surface-soft: #2b2a25;
-  --muted: #bcb7ac;
-  --line: #45433c;
-  --control-border: #827b70;
-  --bronze-text: #d3ae7d;
-  --primary: #d1ad7a;
-  --on-primary: #181818;
-  --focus: #e3c18e;
-  --danger: #ffb9ad;
-  --danger-bg: #40231f;
-  --success: #b0cca4;
+  --page: #0c1821;
+  --ink: #edf6f8;
+  --surface: #142630;
+  --surface-soft: #1b333e;
+  --muted: #adc2cc;
+  --line: #304b59;
+  --control-border: #6d8997;
+  --accent-text: #78e4c7;
+  --primary: #78e4c7;
+  --on-primary: #142c3a;
+  --focus: #a3f3dc;
+  --danger: #ffb4a8;
+  --danger-bg: #3d2428;
+  --success: #78e4c7;
   --shadow: 0 16px 48px #0000001a;
   color-scheme: dark;
 }
@@ -117,8 +122,8 @@ textarea:focus-visible {
   outline-offset: 4px;
 }
 ::selection {
-  background: var(--bronze);
-  color: #181818;
+  background: var(--accent);
+  color: #142c3a;
 }
 h1,
 h2,
@@ -136,8 +141,9 @@ h2 {
 }
 h1 em,
 h2 em {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   font-weight: 400;
+  font-style: normal;
 }
 h3 {
   font-size: 1.125rem;
@@ -172,14 +178,14 @@ video {
   line-height: 1.7;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .status-dot {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--bronze);
+  background: var(--accent);
   flex-shrink: 0;
 }
 .button {
@@ -200,7 +206,7 @@ video {
   text-align: center;
 }
 .button:hover:not(:disabled) {
-  border-color: var(--bronze-text);
+  border-color: var(--accent-text);
   background: var(--surface-soft);
 }
 .button.dark {
@@ -229,7 +235,7 @@ video {
 }
 .text-button:hover,
 .underlined-link:hover {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .icon-button {
   display: inline-flex;
@@ -278,7 +284,7 @@ video {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--ivory);
+  background: var(--page);
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
@@ -313,11 +319,11 @@ video {
   margin-right: 10px;
   padding-right: 3px;
   background: var(--ink);
-  color: var(--ivory);
+  color: var(--page);
   border-radius: 2px;
 }
 .brand-period {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 #main-nav {
   display: flex;
@@ -343,7 +349,7 @@ video {
   bottom: 0;
   inset-inline: 0;
   height: 2px;
-  background: var(--bronze);
+  background: var(--accent);
 }
 .header-actions {
   display: flex;
@@ -363,7 +369,7 @@ video {
 }
 .nav-cta:hover {
   background: var(--surface-soft);
-  border-color: var(--bronze-text);
+  border-color: var(--accent-text);
 }
 .menu-toggle {
   display: none;
@@ -423,7 +429,7 @@ video {
   font:
     60px "Libre Caslon Display",
     serif;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 select,
@@ -454,7 +460,7 @@ input[type="radio"] {
   height: 19px;
   min-width: 19px;
   margin: 2px 0;
-  accent-color: var(--bronze-text);
+  accent-color: var(--accent-text);
 }
 input[type="file"] {
   max-width: 100%;
@@ -523,7 +529,7 @@ label {
   padding: 14px 18px;
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--bronze);
+  border-left: 3px solid var(--accent);
   border-radius: 8px;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -568,7 +574,7 @@ summary::after {
   content: "+";
   font-size: 22px;
   font-weight: 300;
-  color: var(--bronze-text);
+  color: var(--accent-text);
   margin-left: auto;
 }
 summary:has(> svg)::after {
@@ -586,7 +592,7 @@ details > p {
   font-size: 0.9375rem;
 }
 blockquote {
-  border-left: 2px solid var(--bronze);
+  border-left: 2px solid var(--accent);
   margin: 16px 0;
   padding: 8px 18px;
   overflow-wrap: anywhere;
@@ -601,7 +607,7 @@ blockquote p {
   font-size: 0.875rem;
 }
 blockquote a {
-  color: var(--bronze-text);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -619,7 +625,7 @@ blockquote a {
   margin: 12px 0;
 }
 .recurring-alert {
-  border-left: 3px solid var(--bronze);
+  border-left: 3px solid var(--accent);
   padding: 10px 14px;
   background: var(--surface-soft);
   margin-top: 12px;
@@ -652,7 +658,7 @@ blockquote a {
   width: 12px;
   height: 12px;
   border: 2px solid var(--line);
-  border-top-color: var(--bronze-text);
+  border-top-color: var(--accent-text);
   border-radius: 50%;
   margin-right: 10px;
   vertical-align: middle;
@@ -710,7 +716,7 @@ blockquote a {
   align-items: center;
 }
 .footer-bottom a:hover {
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 @media (max-width: 900px) {
   #main-nav {

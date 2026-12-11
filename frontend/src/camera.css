@@ -54,7 +54,7 @@
 }
 .studio-progress li.active > span {
   background: var(--ink);
-  color: var(--ivory);
+  color: var(--page);
   border-color: var(--ink);
 }
 .camera-layout {
@@ -71,10 +71,10 @@
 .camera-screen {
   aspect-ratio: 4/3;
   position: relative;
-  background: #202420;
+  background: var(--inverse);
   overflow: hidden;
-  color: #f5f1e9;
-  border: 1px solid #4a5148;
+  color: var(--on-inverse);
+  border: 1px solid var(--inverse-line);
   border-radius: 12px;
 }
 .camera-screen video,
@@ -88,22 +88,22 @@
   top: 0;
   inset-inline: 0;
   padding: 14px 18px;
-  background: #181d19;
+  background: #0c202c;
   display: flex;
   gap: 9px;
   align-items: center;
   font-size: 0.75rem;
   letter-spacing: 0.07em;
   z-index: 2;
-  color: #dddcd3;
-  border-bottom: 1px solid #485045;
+  color: var(--inverse-muted);
+  border-bottom: 1px solid var(--inverse-line);
 }
 .camera-status > span:last-child {
   margin-left: auto;
   letter-spacing: 0;
 }
 .live-dot {
-  background: #b8cd9b;
+  background: var(--inverse-accent);
 }
 .camera-empty {
   height: 100%;
@@ -132,19 +132,19 @@
 .camera-empty h2 {
   font-size: 28px;
   line-height: 1.1;
-  color: #f5f1e9;
+  color: var(--on-inverse);
 }
 .camera-empty p {
   font-size: 0.75rem;
   line-height: 1.7;
-  color: #c3c9bc;
+  color: var(--inverse-muted);
   margin-top: 10px;
   max-width: 340px;
 }
 .camera-reticle {
   position: absolute;
   inset: 18% 14%;
-  border: 1px solid #e0d5bd80;
+  border: 1px solid #78e4c780;
   pointer-events: none;
   border-radius: 2px;
 }
@@ -153,9 +153,9 @@
   inset: auto 0 0;
   padding: 18px;
   text-align: center;
-  background: #181d19ed;
+  background: #102c3bf0;
   font-size: 0.8125rem;
-  color: #e0c59d;
+  color: var(--inverse-accent);
   z-index: 3;
 }
 .camera-scanning::before {
@@ -163,8 +163,8 @@
   display: inline-block;
   width: 12px;
   height: 12px;
-  border: 2px solid #7c7669;
-  border-top-color: #e0c59d;
+  border: 2px solid var(--inverse-line);
+  border-top-color: var(--inverse-accent);
   border-radius: 50%;
   margin-right: 10px;
   animation: spin 0.8s linear infinite;
@@ -302,7 +302,7 @@
   display: grid;
   place-items: center;
   font-size: 0.75rem;
-  color: var(--bronze-text);
+  color: var(--accent-text);
 }
 .visual-steps strong {
   font-size: 0.875rem;

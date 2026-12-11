@@ -34,8 +34,8 @@ export function offline(): Plugin {
           name: "Reparo — Appliance Care",
           short_name: "Reparo",
           description: "Camera-led appliance care with offline basic guides",
-          theme_color: "#F5F1E9",
-          background_color: "#F5F1E9",
+          theme_color: "#F1F7F8",
+          background_color: "#F1F7F8",
           display: "standalone",
           start_url: "/app",
           icons: [

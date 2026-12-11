@@ -20,7 +20,7 @@
   margin-top: 0.4rem;
 }
 .answer {
-  border-left: 3px solid var(--bronze);
+  border-left: 3px solid var(--accent);
   padding: 1rem;
   margin-top: 1rem;
 }
@@ -73,7 +73,7 @@
 .code a {
   display: inline-block;
   min-height: 44px;
-  color: var(--bronze-text);
+  color: var(--accent-text);
   font-size: 0.8125rem;
   text-decoration: underline;
   text-underline-offset: 4px;
